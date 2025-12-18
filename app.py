@@ -14,6 +14,10 @@ from PyPDF2 import PdfMerger
 app = Flask(__name__)
 CORS(app)  # Permitir CORS para el frontend
 
+@app.route('/')
+def ping():
+    return jsonify({"status": "ok", "message": "Backend is awake"}), 200
+
 # Configuración
 
 TEMP_FOLDER = 'temp'
